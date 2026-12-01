@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dvv4k6h4b4gvh"]
+
+[ext_resource type="Script" uid="uid://bwgspocgxmw8f" path="res://Scripts/Componente camara/componente_camara.gd" id="1_hvp0o"]
+
+[node name="Componente Camara" type="Node" unique_id=1898502958]
+script = ExtResource("1_hvp0o")
