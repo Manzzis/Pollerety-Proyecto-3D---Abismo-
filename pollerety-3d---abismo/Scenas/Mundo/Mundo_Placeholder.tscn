@@ -1,0 +1,353 @@
+[gd_scene format=3 uid="uid://b2xj420jtxmpi"]
+
+[ext_resource type="Texture2D" uid="uid://dwil1n6j0hivd" path="res://Assets/Gemini_Generated_Image.png" id="1_cq6uv"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cq6uv"]
+sky_top_color = Color(0.2901961, 0.3647059, 0.43137255, 1)
+sky_horizon_color = Color(0.5411765, 0.60784316, 0.65882355, 1)
+ground_horizon_color = Color(0.23137255, 0.25882354, 0.28235295, 1)
+
+[sub_resource type="Sky" id="Sky_q5r7y"]
+sky_material = SubResource("ProceduralSkyMaterial_cq6uv")
+
+[sub_resource type="Environment" id="Environment_2dd1r"]
+background_mode = 2
+sky = SubResource("Sky_q5r7y")
+fog_enabled = true
+fog_light_color = Color(0.62352943, 0.69411767, 0.7411765, 1)
+fog_density = 0.004
+fog_height_density = 0.5
+volumetric_fog_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2dd1r"]
+albedo_color = Color(0.09118188, 0.37044194, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8aw1e"]
+albedo_color = Color(0.09019608, 0.36862746, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j0im4"]
+albedo_color = Color(0.42380306, 0.30817667, 1.2513996e-06, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_olryk"]
+top_radius = 0.0
+bottom_radius = 15.0
+height = 25.0
+radial_segments = 5
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_olryk"]
+albedo_color = Color(0.18443972, 0.44063032, 1.92523e-07, 1)
+metallic_specular = 0.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8aw1e"]
+material = SubResource("StandardMaterial3D_olryk")
+top_radius = 0.0
+bottom_radius = 3.0
+height = 7.0
+radial_segments = 5
+rings = 1
+
+[node name="Node3D" type="Node3D" unique_id=163955428]
+
+[node name="Punto_Torreta_B" type="Marker3D" parent="." unique_id=645512055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 16.5, 2)
+
+[node name="Punto_Torreta_A" type="Marker3D" parent="." unique_id=935200051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 16.5, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=30515158]
+environment = SubResource("Environment_2dd1r")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1258499736]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+light_color = Color(0.8627451, 0.9019608, 0.9490196, 1)
+light_energy = 0.9
+shadow_enabled = true
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1929580049]
+use_collision = true
+
+[node name="Torre_A" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2115037700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 14, 0)
+size = Vector3(4, 8, 4)
+
+[node name="Ventana_A" type="CSGBox3D" parent="CSGCombiner3D/Torre_A" unique_id=610453513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 2.5, 0)
+size = Vector3(1, 1.2, 2.2)
+
+[node name="Torre_B" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1238598145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 14, 0)
+size = Vector3(4, 8, 4)
+
+[node name="Ventana_B" type="CSGBox3D" parent="CSGCombiner3D/Torre_B" unique_id=403253552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 2.5, 0)
+size = Vector3(1, 1.2, 2.2)
+
+[node name="Bloque_A" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2088924159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 0)
+size = Vector3(12, 20, 30)
+
+[node name="Bloque_B" type="CSGBox3D" parent="CSGCombiner3D" unique_id=24673306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 0)
+size = Vector3(12, 20, 30)
+
+[node name="Muro_A" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1246458512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.4, 10.4, 0)
+size = Vector3(0.8, 0.8, 30)
+
+[node name="Muro_B" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1069117058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4, 10.4, 0)
+size = Vector3(0.8, 0.8, 30)
+
+[node name="Meseta_A" type="CSGBox3D" parent="CSGCombiner3D" unique_id=713346040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62, 0, 0)
+size = Vector3(80, 80, 120)
+material = SubResource("StandardMaterial3D_2dd1r")
+
+[node name="Meseta_B" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1252613459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62, 0, 0)
+size = Vector3(80, 80, 120)
+material = SubResource("StandardMaterial3D_8aw1e")
+
+[node name="Entorno_Fondo" type="Node3D" parent="." unique_id=839609782]
+
+[node name="Montanas_3D_A" type="Node3D" parent="Entorno_Fondo" unique_id=1053022039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9937963, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Entorno_Fondo/Montanas_3D_A" unique_id=1148596173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6133728, -59.47714)
+material_override = SubResource("StandardMaterial3D_j0im4")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_olryk")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Entorno_Fondo/Montanas_3D_A" unique_id=1088897159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.596815, 5.704899, -59.47714)
+material_override = SubResource("StandardMaterial3D_j0im4")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_olryk")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Entorno_Fondo/Montanas_3D_A" unique_id=1881085968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.153364, 5.704899, -59.47714)
+material_override = SubResource("StandardMaterial3D_j0im4")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_olryk")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Entorno_Fondo/Montanas_3D_A" unique_id=779431196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.813894, 4.1775093, -59.47714)
+material_override = SubResource("StandardMaterial3D_j0im4")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_olryk")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Entorno_Fondo/Montanas_3D_A" unique_id=887537566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.944021, 4.1775093, -59.47714)
+material_override = SubResource("StandardMaterial3D_j0im4")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_olryk")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Entorno_Fondo/Montanas_3D_A" unique_id=92126009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.734655, 4.1775093, -59.47714)
+material_override = SubResource("StandardMaterial3D_j0im4")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_olryk")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Entorno_Fondo/Montanas_3D_A" unique_id=1233643692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.712862, 5.777195, -59.47714)
+material_override = SubResource("StandardMaterial3D_j0im4")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_olryk")
+
+[node name="Montanas_3D_B" type="Node3D" parent="Entorno_Fondo" unique_id=1227576192]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Entorno_Fondo/Montanas_3D_B" unique_id=742360042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.817667, 59.767414)
+material_override = SubResource("StandardMaterial3D_j0im4")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_olryk")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Entorno_Fondo/Montanas_3D_B" unique_id=1669532331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.596815, 9.909193, 59.767414)
+material_override = SubResource("StandardMaterial3D_j0im4")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_olryk")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Entorno_Fondo/Montanas_3D_B" unique_id=20157072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.153364, 9.909193, 59.767414)
+material_override = SubResource("StandardMaterial3D_j0im4")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_olryk")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Entorno_Fondo/Montanas_3D_B" unique_id=2129592707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.813894, 8.3818035, 59.767414)
+material_override = SubResource("StandardMaterial3D_j0im4")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_olryk")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Entorno_Fondo/Montanas_3D_B" unique_id=2019259638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.944021, 8.3818035, 59.767414)
+material_override = SubResource("StandardMaterial3D_j0im4")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_olryk")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Entorno_Fondo/Montanas_3D_B" unique_id=486829125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.734655, 8.3818035, 59.767414)
+material_override = SubResource("StandardMaterial3D_j0im4")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_olryk")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Entorno_Fondo/Montanas_3D_B" unique_id=1149124529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.712862, 9.981489, 59.767414)
+material_override = SubResource("StandardMaterial3D_j0im4")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_olryk")
+
+[node name="Montanas_Fondo" type="Node3D" parent="Entorno_Fondo" unique_id=1759886149]
+
+[node name="Fondo_A" type="Sprite3D" parent="Entorno_Fondo/Montanas_Fondo" unique_id=1871451422]
+transform = Transform3D(0.21553245, 0, 0, 0, 0.31799874, 0, 0, 0, 1.177773, -1.4112701, 25.887066, -59.885757)
+cast_shadow = 0
+pixel_size = 0.1
+double_sided = false
+alpha_cut = 1
+texture = ExtResource("1_cq6uv")
+
+[node name="Fondo_B" type="Sprite3D" parent="Entorno_Fondo/Montanas_Fondo" unique_id=1471494877]
+transform = Transform3D(-0.15880589, 0, -1.2126844e-07, 0, 0.1740761, 0, 1.3883253e-08, 0, -1.3871492, -0.096206546, 23.58158, 59.469147)
+cast_shadow = 0
+flip_h = true
+pixel_size = 0.1
+double_sided = false
+alpha_cut = 1
+texture = ExtResource("1_cq6uv")
+
+[node name="Masas_Arboles" type="Node3D" parent="Entorno_Fondo" unique_id=1014930204]
+
+[node name="1" type="Node3D" parent="Entorno_Fondo/Masas_Arboles" unique_id=1948265563]
+
+[node name="Masa_Pinos_1" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/1" unique_id=1294452497]
+transform = Transform3D(0.70647293, 0, 0.84314656, 0, 1.1, 0, -0.84314656, 0, 0.70647293, 27.638092, 45.177677, -4.537919)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="Masa_Pinos_2" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/1" unique_id=634014742]
+transform = Transform3D(0.9995918, 0, -0.02856902, 0, 1, 0, 0.02856902, 0, 0.9995918, 29.472958, 44.91073, -0.78606474)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="Masa_Pinos_5" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/1" unique_id=473041919]
+transform = Transform3D(0.75475764, 0, -0.49024573, 0, 0.9, 0, 0.49024573, 0, 0.75475764, 30.101177, 44.95812, -7.1123495)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="Masa_Pinos_6" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/1" unique_id=394949774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.638092, 44.660652, 2.301323)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="Masa_Pinos_3" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/1" unique_id=1020815991]
+transform = Transform3D(0.70517915, 0, 0.7090292, 0, 1, 0, -0.7090292, 0, 0.70517915, 27.82631, 44.62628, -13.177979)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="Masa_Pinos_4" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/1" unique_id=334771929]
+transform = Transform3D(0.99059254, 0, -0.67729336, 0, 1.1999999, 0, 0.67729336, 0, 0.99059254, 27.638092, 45.496933, -9.86352)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="2" type="Node3D" parent="Entorno_Fondo/Masas_Arboles" unique_id=466854892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 19.758131)
+
+[node name="Masa_Pinos_1" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/2" unique_id=204997391]
+transform = Transform3D(0.70647293, 0, 0.84314656, 0, 1.1, 0, -0.84314656, 0, 0.70647293, 27.638092, 45.177677, -4.537919)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="Masa_Pinos_2" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/2" unique_id=616830828]
+transform = Transform3D(0.9995918, 0, -0.02856902, 0, 1, 0, 0.02856902, 0, 0.9995918, 29.472958, 44.91073, -0.78606474)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="Masa_Pinos_5" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/2" unique_id=90650918]
+transform = Transform3D(0.75475764, 0, -0.49024573, 0, 0.9, 0, 0.49024573, 0, 0.75475764, 30.101177, 44.95812, -7.1123495)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="Masa_Pinos_6" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/2" unique_id=560397973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.638092, 44.660652, 2.301323)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="Masa_Pinos_3" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/2" unique_id=1021969296]
+transform = Transform3D(0.70517915, 0, 0.7090292, 0, 1, 0, -0.7090292, 0, 0.70517915, 27.82631, 44.62628, -13.177979)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="Masa_Pinos_4" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/2" unique_id=586442778]
+transform = Transform3D(0.99059254, 0, -0.67729336, 0, 1.1999999, 0, 0.67729336, 0, 0.99059254, 27.638092, 45.496933, -9.86352)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="3" type="Node3D" parent="Entorno_Fondo/Masas_Arboles" unique_id=781194260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 39.460236)
+
+[node name="Masa_Pinos_1" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/3" unique_id=1641906738]
+transform = Transform3D(0.70647293, 0, 0.84314656, 0, 1.1, 0, -0.84314656, 0, 0.70647293, 27.638092, 45.177677, -4.537919)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="Masa_Pinos_2" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/3" unique_id=1822546406]
+transform = Transform3D(0.9995918, 0, -0.02856902, 0, 1, 0, 0.02856902, 0, 0.9995918, 29.472958, 44.91073, -0.78606474)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="Masa_Pinos_5" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/3" unique_id=1854454337]
+transform = Transform3D(0.75475764, 0, -0.49024573, 0, 0.9, 0, 0.49024573, 0, 0.75475764, 30.101177, 44.95812, -7.1123495)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="Masa_Pinos_6" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/3" unique_id=52929276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.638092, 44.660652, 2.301323)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="Masa_Pinos_3" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/3" unique_id=559767832]
+transform = Transform3D(0.70517915, 0, 0.7090292, 0, 1, 0, -0.7090292, 0, 0.70517915, 27.82631, 44.62628, -13.177979)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="Masa_Pinos_4" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/3" unique_id=726255542]
+transform = Transform3D(0.99059254, 0, -0.67729336, 0, 1.1999999, 0, 0.67729336, 0, 0.99059254, 27.638092, 45.496933, -9.86352)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="4" type="Node3D" parent="Entorno_Fondo/Masas_Arboles" unique_id=337943491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -19.398811)
+
+[node name="Masa_Pinos_1" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/4" unique_id=797928358]
+transform = Transform3D(0.70647293, 0, 0.84314656, 0, 1.1, 0, -0.84314656, 0, 0.70647293, 27.638092, 45.177677, -4.537919)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="Masa_Pinos_2" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/4" unique_id=1582618655]
+transform = Transform3D(0.9995918, 0, -0.02856902, 0, 1, 0, 0.02856902, 0, 0.9995918, 29.472958, 44.91073, -0.78606474)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="Masa_Pinos_5" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/4" unique_id=1073234765]
+transform = Transform3D(0.75475764, 0, -0.49024573, 0, 0.9, 0, 0.49024573, 0, 0.75475764, 30.101177, 44.95812, -7.1123495)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="Masa_Pinos_6" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/4" unique_id=1359131730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.638092, 44.660652, 2.301323)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="Masa_Pinos_3" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/4" unique_id=1961122427]
+transform = Transform3D(0.70517915, 0, 0.7090292, 0, 1, 0, -0.7090292, 0, 0.70517915, 27.82631, 44.62628, -13.177979)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
+
+[node name="Masa_Pinos_4" type="MeshInstance3D" parent="Entorno_Fondo/Masas_Arboles/4" unique_id=1091409117]
+transform = Transform3D(0.99059254, 0, -0.67729336, 0, 1.1999999, 0, 0.67729336, 0, 0.99059254, 27.638092, 45.496933, -9.86352)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_8aw1e")
